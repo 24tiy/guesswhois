@@ -961,9 +961,9 @@ window.OPZ_DATA = {
      "bio": "Школьник-отличник, нашёл Тетрадь смерти и стал Кирой.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/80/Light_Yagami"
      }
     },
     {
@@ -973,9 +973,9 @@ window.OPZ_DATA = {
      "bio": "Великий детектив. Сидит на корточках и ест сладкое.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/71/L_Lawliet"
      }
     },
     {
@@ -985,9 +985,9 @@ window.OPZ_DATA = {
      "bio": "Модель и второй Кира, без ума от Лайта.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/835/Misa_Amane"
      }
     },
     {
@@ -997,9 +997,9 @@ window.OPZ_DATA = {
      "bio": "Синигами, уронивший тетрадь в мир людей. Обожает яблоки.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/75/Ryuk"
      }
     },
     {
@@ -1009,9 +1009,9 @@ window.OPZ_DATA = {
      "bio": "Синигами, которая отдала тетрадь Мисе и пожертвовала собой ради неё.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/1905/Rem"
      }
     },
     {
@@ -1021,9 +1021,9 @@ window.OPZ_DATA = {
      "bio": "Преемник L из приюта Вамми, собирает пазлы и вечно с игрушками.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/464/Nate_River"
      }
     },
     {
@@ -1033,9 +1033,9 @@ window.OPZ_DATA = {
      "bio": "Второй преемник L, ест шоколад и идёт напролом.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/463/Mihael_Keehl"
      }
     },
     {
@@ -1045,9 +1045,9 @@ window.OPZ_DATA = {
      "bio": "Друг Мелло, геймер с сигаретой.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/2730/Mail_Jeevas"
      }
     },
     {
@@ -1057,9 +1057,9 @@ window.OPZ_DATA = {
      "bio": "Помощник L и основатель приюта Вамми.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/2179/Quillsh_Wammy"
      }
     },
     {
@@ -1069,9 +1069,9 @@ window.OPZ_DATA = {
      "bio": "Отец Лайта, глава следственной группы.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/1927/Souichirou_Yagami"
      }
     },
     {
@@ -1081,9 +1081,9 @@ window.OPZ_DATA = {
      "bio": "Младшая сестра Лайта.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/8135/Sayu_Yagami"
      }
     },
     {
@@ -1093,9 +1093,9 @@ window.OPZ_DATA = {
      "bio": "Менеджер корпорации «Ёцуба», третий Кира.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/1928/Kyousuke_Higuchi"
      }
     },
     {
@@ -1105,21 +1105,21 @@ window.OPZ_DATA = {
      "bio": "Самый простодушный из следователей. В финале стреляет в Лайта.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/1906/Touta_Matsuda"
      }
     },
     {
      "id": "aizawa",
      "name": "Сюити Аидзава",
      "short": "Аидзава",
-     "bio": "Следователь с афро, первым в команде заподозрил Лайта всерьёз.",
+     "bio": "Вспыльчивый следователь, первым в команде всерьёз заподозрил Лайта.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/3767/Shuuichi_Aizawa"
      }
     },
     {
@@ -1129,9 +1129,9 @@ window.OPZ_DATA = {
      "bio": "Молчаливый следователь, побывал менеджером Мисы.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/3766/Kanzou_Mogi"
      }
     },
     {
@@ -1141,9 +1141,9 @@ window.OPZ_DATA = {
      "bio": "Следователь, погибший у телестудии Sakura TV.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/17555/Hirokazu_Ukita"
      }
     },
     {
@@ -1153,9 +1153,9 @@ window.OPZ_DATA = {
      "bio": "Прокурор и преемник Киры. «Удалить!»",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/1904/Teru_Mikami"
      }
     },
     {
@@ -1165,9 +1165,9 @@ window.OPZ_DATA = {
      "bio": "Телеведущая, бывшая девушка Лайта и голос Киры.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/3765/Kiyomi_Takada"
      }
     },
     {
@@ -1177,9 +1177,9 @@ window.OPZ_DATA = {
      "bio": "Бывшая агентка ФБР, невеста Рэя Пенбера.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/4959/Naomi_Misora"
      }
     },
     {
@@ -1189,9 +1189,9 @@ window.OPZ_DATA = {
      "bio": "Агент ФБР, следил за Лайтом. Погиб в метро.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/7044/Raye_Penber"
      }
     },
     {
@@ -1201,9 +1201,9 @@ window.OPZ_DATA = {
      "bio": "Агентка SPK, охраняла Такаду.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/3769/Halle_Bullook"
      }
     },
     {
@@ -1213,9 +1213,9 @@ window.OPZ_DATA = {
      "bio": "Агент SPK, за ночь переписал тетрадь Миками.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/3770/Stephen_Loud"
      }
     },
     {
@@ -1225,9 +1225,9 @@ window.OPZ_DATA = {
      "bio": "Командир SPK, правая рука Ниа.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/23514/Anthony_Carter"
      }
     },
     {
@@ -1237,13 +1237,13 @@ window.OPZ_DATA = {
      "bio": "Двойник L в прямом эфире, погиб от первого вызова Кире.",
      "actor": "",
      "credit": {
-      "author": "Noto Emoji, Google",
-      "license": "Apache 2.0",
-      "url": "https://github.com/googlefonts/noto-emoji"
+      "author": "MyAnimeList",
+      "license": "© Цугуми Ооба, Такэси Обата, Shueisha, Madhouse",
+      "url": "https://myanimelist.net/character/30944/Lind_L_Tailor"
      }
     }
    ],
-   "symbols": true
+   "anime": true
   },
   "bb": {
    "id": "bb",

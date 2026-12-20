@@ -154,7 +154,7 @@ a{color:inherit}
 .card .tagm{position:absolute;left:5px;top:5px;font:700 9px var(--mono);letter-spacing:.08em;background:var(--acc);color:#000;border-radius:5px;padding:2px 5px;display:none}
 .card.mine .tagm{display:block}
 .card.sel{outline:3px solid var(--acc);transform:translateY(-3px)}
-.card.sel .tagm{display:block}
+.board.locked .card.sel .tagm{display:block}
 .card.target{outline:3px solid var(--yes)}
 .card.target img{filter:none}
 .card.target .stamp{opacity:0}
@@ -306,3 +306,7 @@ a{color:inherit}
 .turn-acts .btn{width:100%;padding-left:10px;padding-right:10px}
 @media(max-width:600px){.bar .lg{display:none}.bar{flex-wrap:nowrap}}
 @media(max-width:979px){#panel .ideas{margin-top:8px;padding-top:8px}#panel .ideas summary{font-size:13px}}
+
+/* метка «ты загадал» */
+.card .tagm{white-space:nowrap;max-width:calc(100% - 10px);overflow:hidden}
+@media(max-width:600px){.card .tagm .lg{display:none}.card .tagm{left:3px;top:3px;font-size:8px;letter-spacing:.04em;padding:2px 4px}}

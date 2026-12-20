@@ -46,7 +46,8 @@ async function sha(s) {
 }
 const U = id => D.universes[id];
 const ch = (uni, id) => (U(uni) ? U(uni).chars.find(c => c.id === id) : null);
-const imgSrc = (uni, id) => `img/${uni}/${id}.webp`;
+const IMG_V = { dn: 2 };
+const imgSrc = (uni, id) => `img/${uni}/${id}.webp${IMG_V[uni] ? `?v=${IMG_V[uni]}` : ''}`;
 const roomUrl = code => location.origin + location.pathname + '#' + code;
 
 const ME = store.get(K('me'), null) || { cid: rnd(14), name: '' };
@@ -556,7 +557,7 @@ function buildBoard() {
   R.boardKey = S.uni + ':' + S.round;
   $('#board').innerHTML = u.chars.map((c, i) => `
     <div class="card" role="button" tabindex="0" data-a="card" data-id="${c.id}" aria-label="${esc(c.name)}">
-      <div class="ph"><img src="${imgSrc(S.uni, c.id)}" alt="" draggable="false" loading="${i < 12 ? 'eager' : 'lazy'}"><span class="stamp">МИМО</span><span class="tagm">ТВОЙ</span></div>
+      <div class="ph"><img src="${imgSrc(S.uni, c.id)}" alt="" draggable="false" loading="${i < 12 ? 'eager' : 'lazy'}"><span class="stamp">МИМО</span><span class="tagm"><span class="lg">ТЫ </span>ЗАГАДАЛ</span></div>
       <div class="pl2"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="nm">${esc(c.short)}</span></div>
       <span class="info" data-a="info" data-id="${c.id}" aria-label="Кто это">i</span>
     </div>`).join('');
@@ -570,6 +571,7 @@ function updateBoard() {
   b.classList.toggle('guessing', !!R.ui.guess && S.phase === 'play');
   b.classList.toggle('mode-view', !(picking || S.phase === 'play'));
   b.classList.toggle('hide-down', !!R.ui.hideDown && S.phase === 'play');
+  b.classList.toggle('locked', !!S.ready[me] || S.phase === 'play' || S.phase === 'over');
   $$('.card', b).forEach(el => {
     const id = el.dataset.id;
     el.classList.toggle('down', S.phase !== 'pick' && S.phase !== 'start' && R.L.down.includes(id));
@@ -598,9 +600,9 @@ function renderBar() {
 
 function secretBox() {
   const S = R.S, s = R.L.secret && ch(S.uni, R.L.secret.id);
-  if (!s) return `<div class="secret"><div><div class="s-lbl">Твой персонаж</div><div class="s-bio">Загадка на этом устройстве потерялась — отвечай по памяти.</div></div></div>`;
+  if (!s) return `<div class="secret"><div><div class="s-lbl">Ты загадал(а)</div><div class="s-bio">Загадка на этом устройстве потерялась — отвечай по памяти.</div></div></div>`;
   return `<div class="secret ${R.ui.hide ? 'hide' : ''}"><img src="${imgSrc(S.uni, s.id)}" alt="">
-    <div><div class="s-lbl">Твой персонаж</div><div class="s-name">${esc(s.name)}</div><div class="s-bio">${esc(s.bio)}</div></div>
+    <div><div class="s-lbl">Ты загадал(а)</div><div class="s-name">${esc(s.name)}</div><div class="s-bio">${esc(s.bio)}</div></div>
     <button class="eye" data-a="hideSecret">${R.ui.hide ? 'показать' : 'скрыть'}</button></div>`;
 }
 function renderPanel() {
@@ -702,14 +704,14 @@ const rulesModal = () => `<div class="rules"><h2>Как играть</h2><ol>
   <li><b>Случайно нажал?</b> Карточку вернёт «← Отменить», а ход — «← Вернуть ход», пока соперник не походил.</li>
   </ol><div class="acts"><button class="btn primary" data-a="closeModal">Понятно</button></div></div>`;
 const creditsModal = () => `<div class="credits"><h2>Фото и лицензии</h2>
-  <p>Фанатская игра, не связана с правообладателями сериалов, фильмов и аниме. На карточках — фотографии актёров с Wikimedia Commons под свободными лицензиями. В «Тетради смерти» актёров нет, поэтому там страницы тетради с символом героя из Noto Emoji.</p>
-  ${D.order.map(id => `<h3>${esc(U(id).title)}</h3><ul>${U(id).chars.map(c => `<li><b>${esc(c.name)}</b> — ${c.actor ? `${esc(c.actor)}. Фото: ${esc(c.credit.author)}` : `символ ${esc(c.credit.author)}`}, <a href="${esc(c.credit.url)}" target="_blank" rel="noopener">${esc(c.credit.license || 'лицензия')}</a></li>`).join('')}</ul>`).join('')}
+  <p>Фанатская игра, не связана с правообладателями сериалов, фильмов и аниме. На карточках — фотографии актёров с Wikimedia Commons под свободными лицензиями. В «Тетради смерти» — кадры из аниме (с MyAnimeList), права на них у авторов и студии.</p>
+  ${D.order.map(id => `<h3>${esc(U(id).title)}</h3><ul>${U(id).chars.map(c => `<li><b>${esc(c.name)}</b> — ${c.actor ? `${esc(c.actor)}. Фото: ${esc(c.credit.author)}` : `кадр из аниме, ${esc(c.credit.author)}`}, <a href="${esc(c.credit.url)}" target="_blank" rel="noopener">${esc(c.credit.license || 'лицензия')}</a></li>`).join('')}</ul>`).join('')}
   <div class="acts"><button class="btn primary" data-a="closeModal">Закрыть</button></div></div>`;
 function infoModal(id) {
   const uni = R && R.S ? R.S.uni : null, c = uni && ch(uni, id);
   if (!c) return;
   openModal('info', () => `<div class="char-big"><img src="${imgSrc(uni, c.id)}" alt=""><div><h2>${esc(c.name)}</h2><p>${esc(c.bio)}</p>
-    <div class="actor">${c.actor ? `В роли: ${esc(c.actor)}<br>Фото: ` : 'Символ: '}${esc(c.credit.author)}, ${esc(c.credit.license)}</div></div></div>
+    <div class="actor">${c.actor ? `В роли: ${esc(c.actor)}<br>Фото: ` : 'Кадр из аниме: '}${esc(c.credit.author)}, ${esc(c.credit.license)}</div></div></div>
     <div class="acts"><button class="btn" data-a="closeModal">Закрыть</button></div>`);
 }
 function overModal() {
