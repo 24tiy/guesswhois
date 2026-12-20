@@ -285,3 +285,24 @@ a{color:inherit}
   .vs{padding:7px 9px}
   .score{font-size:16px}
 }
+
+/* идеи для вопросов (устная игра) */
+.ideas{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.ideas summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:700;list-style:none;display:flex;align-items:center;gap:6px}
+.ideas summary::-webkit-details-marker{display:none}
+.ideas summary::before{content:'›';display:inline-block;transition:transform .15s;font-size:18px;line-height:1}
+.ideas[open] summary::before{transform:rotate(90deg)}
+.chips.wrap{flex-wrap:wrap;overflow:visible;padding-top:8px}
+.chips.wrap .chip{cursor:default;white-space:normal}
+
+/* убранные карточки можно спрятать совсем */
+.board.hide-down .card.down:not(.leaving){display:none}
+.board.hide-down .card.down.leaving{animation:leave .6s ease-in forwards}
+@keyframes leave{0%,45%{opacity:1;transform:none}100%{opacity:0;transform:scale(.85)}}
+.btn.small.on{border-color:var(--acc);color:var(--acc)}
+.bar{flex-wrap:wrap;row-gap:6px}
+@media(max-width:600px){.bar .count{font-size:13px}.bar .btn.small{padding:7px 10px;font-size:13px}}
+.turn-acts{display:grid;grid-template-columns:1.45fr 1fr;gap:8px}
+.turn-acts .btn{width:100%;padding-left:10px;padding-right:10px}
+@media(max-width:600px){.bar .lg{display:none}.bar{flex-wrap:nowrap}}
+@media(max-width:979px){#panel .ideas{margin-top:8px;padding-top:8px}#panel .ideas summary{font-size:13px}}

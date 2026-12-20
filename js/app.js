@@ -21,6 +21,7 @@ const COVER = {
   hoc: ['frank', 'claire', 'doug', 'zoe', 'petrov', 'freddy'],
   lotr: ['frodo', 'gandalf', 'aragorn', 'legolas', 'gollum', 'galadriel'],
   bb: ['walt', 'jesse', 'saul', 'gus', 'mike', 'kim'],
+  dn: ['light', 'l', 'misa', 'ryuk', 'near', 'mello'],
 };
 const OTHER = r => (r === 'host' ? 'guest' : 'host');
 
@@ -170,39 +171,20 @@ function apply(S, type, p, r, cid) {
       break;
     case 'go':
       if (S.phase !== 'start' || !S.ready.host || !S.ready.guest) return;
-      S.phase = 'play'; S.turn = S.first; S.step = 'ask'; S.turnNo = 1;
+      S.phase = 'play'; S.turn = S.first; S.step = 'turn'; S.turnNo = 1;
       S.log.push({ k: 'sys', id: rnd(6), text: `Раунд ${S.round}. Первым ходит ${S.players[S.first].name}.` });
       break;
-    case 'ask': {
-      if (!play || S.turn !== r || S.step !== 'ask') return;
-      const text = String(p.text || '').replace(/\s+/g, ' ').trim().slice(0, 140);
-      if (!text) return;
-      S.q = { id: rnd(6), text, ans: null };
-      S.step = 'answer'; S.undoEnd = null;
-      S.log.push({ k: 'q', id: S.q.id, by: r, n: S.turnNo, text, ans: null });
-      break;
-    }
-    case 'unask':
-      if (!play || S.turn !== r || S.step !== 'answer' || !S.q) return;
-      S.log = S.log.filter(e => e.id !== S.q.id); S.q = null; S.step = 'ask';
-      break;
-    case 'answer': {
-      if (!play || S.turn !== o || !S.q || !(S.step === 'answer' || S.step === 'flip') || !ANS[p.ans]) return;
-      S.q.ans = p.ans; S.step = 'flip';
-      const e = S.log.find(x => x.id === S.q.id); if (e) e.ans = p.ans;
-      break;
-    }
     case 'end':
-      if (!play || S.turn !== r || S.step !== 'flip') return;
-      S.undoEnd = { by: r, q: S.q, n: S.turnNo };
-      S.turn = o; S.step = 'ask'; S.q = null; S.turnNo++;
+      if (!play || S.turn !== r || S.step !== 'turn') return;
+      S.undoEnd = { by: r, n: S.turnNo };
+      S.turn = o; S.turnNo++;
       break;
     case 'unend':
-      if (!play || !S.undoEnd || S.undoEnd.by !== r || S.turn !== o || S.step !== 'ask') return;
-      S.turn = r; S.step = 'flip'; S.q = S.undoEnd.q; S.turnNo = S.undoEnd.n; S.undoEnd = null;
+      if (!play || !S.undoEnd || S.undoEnd.by !== r || S.turn !== o || S.step !== 'turn') return;
+      S.turn = r; S.turnNo = S.undoEnd.n; S.undoEnd = null;
       break;
     case 'guess':
-      if (!play || S.turn !== r || S.step !== 'ask' || !ch(S.uni, p.id)) return;
+      if (!play || S.turn !== r || S.step !== 'turn' || !ch(S.uni, p.id)) return;
       S.step = 'guess'; S.guess = { by: r, id: p.id, k: rnd(6) }; S.undoEnd = null;
       break;
     case 'verdict': {
@@ -212,7 +194,7 @@ function apply(S, type, p, r, cid) {
       S.guess = null;
       if (p.ok) finish(S, o, 'guess');
       else if (S.rules.wrong === 'lose') finish(S, r, 'wrong');
-      else { S.turn = r; S.step = 'ask'; S.turnNo++; }
+      else { S.turn = r; S.step = 'turn'; S.turnNo++; }
       break;
     }
     case 'giveup':
@@ -244,7 +226,7 @@ function openRoom(code) {
   R = {
     code, L, role: L.role, S: L.role === 'host' ? L.state : null,
     lastSeen: { host: 0, guest: 0 }, pending: [], notFound: false,
-    ui: { sel: null, guess: false, draft: '', editAns: false, hide: false, startLocal: 0 },
+    ui: { sel: null, guess: false, hide: false, ideas: false, hideDown: !!store.get(K('hideDown'), false), startLocal: 0 },
     boardKey: null, shownOver: 0, prevNeed: false, lastCount: null,
   };
   if (R.role === 'host' && !R.S) { R.role = null; R.L.role = null; }
@@ -338,13 +320,12 @@ function resendPending() { if (R && R.role !== 'host') R.pending.forEach(a => R.
 function syncRound() {
   if (!R.S || R.L.round === R.S.round) return;
   Object.assign(R.L, { round: R.S.round, secret: null, down: [], undo: [], autoDown: [], verdictK: null, revealedRound: 0 });
-  R.ui.sel = null; R.ui.guess = false; R.ui.editAns = false; R.boardKey = null;
+  R.ui.sel = null; R.ui.guess = false; R.boardKey = null;
   R.honest = undefined; R.honestFor = null;
 }
 function normalizeUi() {
   const S = R.S, me = R.role, o = OTHER(me);
-  if (!(S.phase === 'play' && S.turn === me && S.step === 'ask')) R.ui.guess = false;
-  if (!(S.phase === 'play' && S.turn === o && S.step === 'flip')) R.ui.editAns = false;
+  if (!(S.phase === 'play' && S.turn === me && S.step === 'turn')) R.ui.guess = false;
 }
 
 /* Автоматика: проверка догадок, раскрытие, счётчик карточек, таймер старта, уведомления. */
@@ -385,20 +366,14 @@ function effects() {
   scheduleCount();
 
   const need = needsMe();
-  if (need && !R.prevNeed) {
-    ping(need);
-    if (S.phase === 'play' && S.turn === o && S.step === 'answer') {
-      const p = $('#panel'); if (p && p.getBoundingClientRect().top > innerHeight - 120) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
+  if (need && !R.prevNeed) ping(need);
   R.prevNeed = !!need;
 }
 function needsMe() {
   const S = R.S, me = R.role, o = OTHER(me);
   if (S.phase === 'pick' && !S.ready[me] && S.players.guest) return 'Загадай персонажа';
   if (S.phase !== 'play') return null;
-  if (S.turn === me && S.step === 'ask') return 'Твой ход';
-  if (S.turn === o && S.step === 'answer') return 'Тебе задали вопрос';
+  if (S.turn === me && S.step === 'turn') return 'Твой ход';
   return null;
 }
 function scheduleCount() {
@@ -484,9 +459,9 @@ function renderHome() {
   }
   $('#app').innerHTML = `<div class="home">
     <div class="hero">${wall()}<h1 class="logo">${LOGO}</h1>
-    <p class="tag">Дуэль на двоих: загадай героя сериала — и вычисли, кого загадал друг.</p></div>
+    <p class="tag">Дуэль на двоих: загадай героя — и вычисли, кого загадал друг. Вопросы задаёте вслух, по телефону или сидя рядом.</p></div>
     ${body}
-    <div class="foot">Сопрано · Карточный домик · Властелин колец · Во все тяжкие + Лучше звоните Солу<br>
+    <div class="foot">Сопрано · Карточный домик · Властелин колец · Во все тяжкие + Лучше звоните Солу · Тетрадь смерти<br>
     Фанатская игра. Фото актёров — <button data-a="credits">Wikimedia Commons</button></div></div>`;
   restoreFocus(f);
 }
@@ -594,6 +569,7 @@ function updateBoard() {
   const target = S.phase === 'over' && S.reveal[o] ? S.reveal[o].id : null;
   b.classList.toggle('guessing', !!R.ui.guess && S.phase === 'play');
   b.classList.toggle('mode-view', !(picking || S.phase === 'play'));
+  b.classList.toggle('hide-down', !!R.ui.hideDown && S.phase === 'play');
   $$('.card', b).forEach(el => {
     const id = el.dataset.id;
     el.classList.toggle('down', S.phase !== 'pick' && S.phase !== 'start' && R.L.down.includes(id));
@@ -609,11 +585,12 @@ function renderBar() {
   if (S.phase === 'pick' || S.phase === 'start') {
     h = `<span class="count">${S.ready[me] ? 'Персонаж загадан' : 'Нажми на карточку, чтобы загадать'}</span>`;
   } else {
-    const open = 24 - R.L.down.length;
-    h = `<span class="count">Под подозрением: <b>${open}</b> из 24</span>`;
+    const open = 24 - R.L.down.length, gone = R.L.down.length;
+    h = `<span class="count"><span class="lg">Осталось </span><b>${open}</b> из 24</span>`;
     if (S.phase === 'play') {
-      h += `<button class="btn small" data-a="undoFlip" ${R.L.undo.length ? '' : 'disabled'} title="Ctrl/Cmd+Z">← Отменить</button>`;
-      if (S.turn === me && S.step === 'ask') h += `<button class="btn small ${R.ui.guess ? 'primary' : ''}" data-a="guessMode">${R.ui.guess ? '✕ Не называть' : '🎯 Назвать'}</button>`;
+      if (gone || R.ui.hideDown) h += `<button class="btn small ${R.ui.hideDown ? 'on' : ''}" data-a="hideDown">${R.ui.hideDown ? `Показать «мимо»${gone ? ` (${gone})` : ''}` : 'Скрыть «мимо»'}</button>`;
+      h += `<button class="btn small" data-a="undoFlip" ${R.L.undo.length ? '' : 'disabled'} title="Отменить (Ctrl/Cmd+Z)" aria-label="Отменить">←<span class="lg"> Отменить</span></button>`;
+      if (S.turn === me && S.step === 'turn') h += `<button class="btn small desk ${R.ui.guess ? 'primary' : ''}" data-a="guessMode">${R.ui.guess ? '✕ Не называть' : '🎯 Назвать'}</button>`;
     }
   }
   $('#bar').innerHTML = h;
@@ -653,40 +630,24 @@ function renderPanel() {
       ${secretBox()}<button class="btn wide" style="margin-top:12px" data-a="unlock">← Передумать</button>`;
   } else if (S.phase === 'play') {
     const mine = S.turn === me;
-    const flag = `<div class="turnflag ${mine && S.step !== 'answer' && S.step !== 'guess' ? 'me' : (!mine && S.step === 'answer' ? 'me' : '')}">Ход ${S.turnNo} · ${mine ? 'твой' : esc(op)}</div>`;
+    const flag = `<div class="turnflag ${mine && S.step === 'turn' ? 'me' : ''}">Ход ${S.turnNo} · ${mine ? 'твой' : esc(op)}</div>`;
+    const ideas = `<details class="ideas" data-ideas ${R.ui.ideas ? 'open' : ''}><summary>Идеи для вопросов</summary><div class="chips wrap">${u.qs.map(q => `<span class="chip">${esc(q)}</span>`).join('')}</div></details>`;
     if (mine) {
-      if (S.step === 'ask' && R.ui.guess) {
+      if (S.step === 'turn' && R.ui.guess) {
         h = `${flag}<h3 class="ptitle">Кого загадал(а) ${esc(op)}?</h3><p class="ptext">Нажми на карточку. ${S.rules.wrong === 'lose' ? 'Ошибёшься — проиграешь.' : 'Ошибёшься — ход перейдёт сопернику.'}</p>
-          <button class="btn wide" data-a="guessMode">✕ Передумал, задам вопрос</button>`;
-      } else if (S.step === 'ask') {
-        h = `${flag}<h3 class="ptitle">Задай вопрос</h3><p class="ptext">Такой, чтобы ответить «да» или «нет». Спрашивай про персонажа, а не про фото актёра.</p>
-          <div class="qbox"><input class="inp" id="qin" maxlength="140" placeholder="Например: это женщина?" value="${esc(R.ui.draft)}" autocomplete="off" enterkeyhint="send"><button class="btn primary" data-a="ask">Спросить</button></div>
-          <div class="chips">${u.qs.map(q => `<button class="chip" data-a="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-          <button class="btn wide desk" style="margin-top:10px" data-a="guessMode">🎯 Назвать персонажа</button>`;
-      } else if (S.step === 'answer') {
-        h = `${flag}<h3 class="ptitle">Ждём ответа</h3><div class="quote">${esc(S.q.text)}</div>
-          <div class="waiting" style="padding:6px"><span class="dots"><i></i><i></i><i></i></span> ${esc(op)} думает</div>
-          <button class="btn wide" data-a="unask">← Забрать вопрос</button>`;
-      } else if (S.step === 'flip') {
-        h = `${flag}<div class="quote">${esc(S.q.text)}</div><div class="ans-big ${S.q.ans}">${ANS[S.q.ans]}</div>
-          <p class="ptext">Нажимай на тех, кто не подходит, — их пометит «мимо». Ошибся — «← Отменить» над полем.</p>
-          <button class="btn primary big" data-a="end">Завершить ход →</button>`;
+          <button class="btn wide" data-a="guessMode">← Передумал, не называю</button>`;
+      } else if (S.step === 'turn') {
+        h = `${flag}<h3 class="ptitle">Твой ход</h3><p class="ptext">Спроси вслух на «да» или «нет», убери тех, кто не подходит, и передай ход.</p>
+          <div class="turn-acts"><button class="btn primary big" data-a="end">Передать ход →</button><button class="btn big" data-a="guessMode">🎯 Назвать</button></div>
+          ${ideas}`;
       } else if (S.step === 'guess') {
         const c = ch(S.uni, S.guess.id);
         h = `${flag}<h3 class="ptitle">Называешь: ${esc(c.name)}</h3><div class="waiting"><span class="dots"><i></i><i></i><i></i></span> Сверяем с загадкой соперника</div>`;
       }
     } else {
-      if (S.step === 'ask') {
-        h = `${flag}<h3 class="ptitle">${esc(op)} придумывает вопрос…</h3><p class="ptext">А ты пока присмотрись к полю.</p>
-          ${S.undoEnd && S.undoEnd.by === me ? `<div class="undo-note"><span>Случайно завершил ход?</span><button class="btn small" data-a="unend">← Вернуть ход</button></div>` : ''}`;
-      } else if (S.step === 'answer' || (S.step === 'flip' && R.ui.editAns)) {
-        h = `${flag}<h3 class="ptitle">${esc(op)} спрашивает</h3><div class="quote">${esc(S.q.text)}</div>
-          <div class="ans-row"><button class="btn yes big" data-a="answer" data-v="y">Да</button><button class="btn no big" data-a="answer" data-v="n">Нет</button>
-          <button class="btn unk" data-a="answer" data-v="u">Не знаю / сложно сказать</button></div>
-          ${R.ui.editAns ? '<button class="btn ghost wide" style="margin-top:6px" data-a="editAns">Оставить как было</button>' : ''}`;
-      } else if (S.step === 'flip') {
-        h = `${flag}<div class="quote">${esc(S.q.text)}</div><p class="ptext">Ты ответил(а): <span class="tag-a ${S.q.ans}">${ANS[S.q.ans]}</span><br>${esc(op)} отсеивает подозреваемых…</p>
-          <button class="btn wide" data-a="editAns">← Изменить ответ</button>`;
+      if (S.step === 'turn') {
+        h = `${flag}<h3 class="ptitle">Ходит ${esc(op)}</h3><p class="ptext">Отвечай на вопрос вслух. Убирать своих подозреваемых можно в любой момент.</p>
+          ${S.undoEnd && S.undoEnd.by === me ? `<div class="undo-note"><span>Случайно передал ход?</span><button class="btn small" data-a="unend">← Вернуть ход</button></div>` : ''}`;
       } else if (S.step === 'guess') {
         const c = ch(S.uni, S.guess.id);
         h = `${flag}<h3 class="ptitle">${esc(op)} называет: ${esc(c.name)}!</h3><div class="waiting"><span class="dots"><i></i><i></i><i></i></span> Проверяем</div>`;
@@ -735,20 +696,20 @@ function drawModal() {
 const rulesModal = () => `<div class="rules"><h2>Как играть</h2><ol>
   <li><b>Создай игру</b>, выбери вселенную и отправь ссылку другу.</li>
   <li><b>Каждый тайно загадывает персонажа</b> — соперник будет его вычислять.</li>
-  <li><b>Ходите по очереди.</b> За ход — один вопрос, на который можно ответить «да» или «нет». Вопросы про персонажа из сериала или фильма, а не про фото актёра.</li>
-  <li><b>Получил ответ — отсей лишних:</b> нажми на карточку, и её пометит «мимо». Промахнулся — «← Отменить» или нажми ещё раз.</li>
+  <li><b>Ходите по очереди, вопросы задаёте вслух:</b> созвонитесь или сядьте рядом. За ход один вопрос, ответ «да» или «нет». Спрашивайте про персонажа, а не про фото актёра.</li>
+  <li><b>Получил ответ — отсей лишних:</b> нажми на карточку, и её пометит «мимо». Потом жми «Передать ход».</li>
   <li><b>Вместо вопроса можно назвать персонажа.</b> Угадал — победа. Ошибся — проигрыш или пропуск хода, как договорились при создании.</li>
-  <li><b>Ничего не сломается:</b> вопрос можно забрать, ответ — изменить, случайно завершённый ход — вернуть.</li>
+  <li><b>Случайно нажал?</b> Карточку вернёт «← Отменить», а ход — «← Вернуть ход», пока соперник не походил.</li>
   </ol><div class="acts"><button class="btn primary" data-a="closeModal">Понятно</button></div></div>`;
 const creditsModal = () => `<div class="credits"><h2>Фото и лицензии</h2>
-  <p>Фанатская игра, не связана с правообладателями сериалов и фильмов. На карточках — фотографии актёров с Wikimedia Commons под свободными лицензиями.</p>
-  ${D.order.map(id => `<h3>${esc(U(id).title)}</h3><ul>${U(id).chars.map(c => `<li><b>${esc(c.name)}</b> — ${esc(c.actor)}. Фото: ${esc(c.credit.author)}, <a href="${esc(c.credit.url)}" target="_blank" rel="noopener">${esc(c.credit.license || 'лицензия')}</a></li>`).join('')}</ul>`).join('')}
+  <p>Фанатская игра, не связана с правообладателями сериалов, фильмов и аниме. На карточках — фотографии актёров с Wikimedia Commons под свободными лицензиями. В «Тетради смерти» актёров нет, поэтому там страницы тетради с символом героя из Noto Emoji.</p>
+  ${D.order.map(id => `<h3>${esc(U(id).title)}</h3><ul>${U(id).chars.map(c => `<li><b>${esc(c.name)}</b> — ${c.actor ? `${esc(c.actor)}. Фото: ${esc(c.credit.author)}` : `символ ${esc(c.credit.author)}`}, <a href="${esc(c.credit.url)}" target="_blank" rel="noopener">${esc(c.credit.license || 'лицензия')}</a></li>`).join('')}</ul>`).join('')}
   <div class="acts"><button class="btn primary" data-a="closeModal">Закрыть</button></div></div>`;
 function infoModal(id) {
   const uni = R && R.S ? R.S.uni : null, c = uni && ch(uni, id);
   if (!c) return;
   openModal('info', () => `<div class="char-big"><img src="${imgSrc(uni, c.id)}" alt=""><div><h2>${esc(c.name)}</h2><p>${esc(c.bio)}</p>
-    <div class="actor">В роли: ${esc(c.actor)}<br>Фото: ${esc(c.credit.author)}, ${esc(c.credit.license)}</div></div></div>
+    <div class="actor">${c.actor ? `В роли: ${esc(c.actor)}<br>Фото: ` : 'Символ: '}${esc(c.credit.author)}, ${esc(c.credit.license)}</div></div></div>
     <div class="acts"><button class="btn" data-a="closeModal">Закрыть</button></div>`);
 }
 function overModal() {
@@ -865,20 +826,12 @@ const A = {
   },
   unlock: () => { if (R.L.secret) R.ui.sel = R.L.secret.id; act('unready'); },
   hideSecret: () => { R.ui.hide = !R.ui.hide; renderPanel(); },
-  chip: el => { R.ui.draft = el.dataset.q; renderPanel(); const i = $('#qin'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } },
-  ask: () => {
-    const i = $('#qin'); const text = (i ? i.value : R.ui.draft).trim();
-    if (!text) { toast('Сначала напиши вопрос'); i && i.focus(); return; }
-    R.ui.draft = ''; act('ask', { text });
-  },
-  unask: () => { if (R.S.q) R.ui.draft = R.S.q.text; act('unask'); },
-  answer: el => { R.ui.editAns = false; act('answer', { ans: el.dataset.v }); },
-  editAns: () => { R.ui.editAns = !R.ui.editAns; renderPanel(); },
   end: () => { R.ui.guess = false; act('end'); },
   unend: () => act('unend'),
   guessMode: () => { R.ui.guess = !R.ui.guess; updateBoard(); renderBar(); renderPanel(); },
   guessGo: el => { closeModal(); R.ui.guess = false; act('guess', { id: el.dataset.id }); },
   undoFlip: () => undoFlip(),
+  hideDown: () => { R.ui.hideDown = !R.ui.hideDown; store.set(K('hideDown'), R.ui.hideDown); updateBoard(); renderBar(); },
   giveupAsk: () => openModal('confirm', () => `<h2>Сдаться?</h2><p>Раунд засчитают сопернику.</p><div class="acts two"><button class="btn" data-a="closeModal">← Назад</button><button class="btn primary" data-a="giveup">Сдаюсь</button></div>`),
   giveup: () => { closeModal(); act('giveup'); },
   showOver: () => openModal('over', overModal),
@@ -892,9 +845,15 @@ function fallbackCopy(text, done) {
 }
 function toggleDown(id) {
   const d = R.L.down, i = d.indexOf(id);
-  if (i >= 0) d.splice(i, 1); else d.push(id);
+  if (i >= 0) d.splice(i, 1); else { d.push(id); leaving(id); }
   R.L.undo.push(id); if (R.L.undo.length > 300) R.L.undo.shift();
   saveLocal(); updateBoard(); renderBar(); renderTop(); scheduleCount();
+}
+function leaving(id) {
+  if (!R.ui.hideDown) return;
+  const el = $(`#board .card[data-id="${id}"]`); if (!el) return;
+  el.classList.add('leaving'); clearTimeout(el._lt);
+  el._lt = setTimeout(() => el.classList.remove('leaving'), 650);
 }
 function undoFlip() {
   if (!R || !R.S || R.S.phase !== 'play') return;
@@ -915,11 +874,10 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('input', ev => {
   if (ev.target.id === 'nm') { ME.name = clip(ev.target.value); saveMe(); if (R && R.S && R.role) act('name', { name: ME.name }); }
-  if (ev.target.id === 'qin' && R) R.ui.draft = ev.target.value;
 });
+document.addEventListener('toggle', ev => { if (R && ev.target.matches && ev.target.matches('[data-ideas]')) R.ui.ideas = ev.target.open; }, true);
 document.addEventListener('keydown', ev => {
   if (ev.key === 'Escape' && MODAL) { closeModal(); return; }
-  if (ev.key === 'Enter' && ev.target.id === 'qin') { ev.preventDefault(); A.ask(); return; }
   if (ev.key === 'Enter' && ev.target.id === 'nm') { ev.preventDefault(); if (R) A.join(); else A.toCreate(); return; }
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('card')) { ev.preventDefault(); A.card(ev.target); return; }
   if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'z' && !(ev.target.tagName === 'INPUT')) { ev.preventDefault(); undoFlip(); }

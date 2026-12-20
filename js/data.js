@@ -4,7 +4,8 @@ window.OPZ_DATA = {
   "sopranos",
   "hoc",
   "lotr",
-  "bb"
+  "bb",
+  "dn"
  ],
  "universes": {
   "sopranos": {
@@ -933,6 +934,316 @@ window.OPZ_DATA = {
      }
     }
    ]
+  },
+  "dn": {
+   "id": "dn",
+   "title": "Тетрадь смерти",
+   "sub": "Кира, L и синигами",
+   "acc": "#e8e2d6",
+   "acc2": "#d8343f",
+   "qs": [
+    "Это человек?",
+    "Это синигами?",
+    "Это мужчина?",
+    "Держал(а) Тетрадь в руках?",
+    "Был(а) Кирой?",
+    "Работает в полиции или следствии?",
+    "Из приюта Вамми?",
+    "Из SPK или ФБР?",
+    "Член семьи Ягами?",
+    "Погибает в аниме?"
+   ],
+   "chars": [
+    {
+     "id": "light",
+     "name": "Лайт Ягами",
+     "short": "Лайт",
+     "bio": "Школьник-отличник, нашёл Тетрадь смерти и стал Кирой.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "l",
+     "name": "L",
+     "short": "L",
+     "bio": "Великий детектив. Сидит на корточках и ест сладкое.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "misa",
+     "name": "Миса Аманэ",
+     "short": "Миса",
+     "bio": "Модель и второй Кира, без ума от Лайта.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "ryuk",
+     "name": "Рюк",
+     "short": "Рюк",
+     "bio": "Синигами, уронивший тетрадь в мир людей. Обожает яблоки.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "rem",
+     "name": "Рем",
+     "short": "Рем",
+     "bio": "Синигами, которая отдала тетрадь Мисе и пожертвовала собой ради неё.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "near",
+     "name": "Ниа",
+     "short": "Ниа",
+     "bio": "Преемник L из приюта Вамми, собирает пазлы и вечно с игрушками.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "mello",
+     "name": "Мелло",
+     "short": "Мелло",
+     "bio": "Второй преемник L, ест шоколад и идёт напролом.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "matt",
+     "name": "Мэтт",
+     "short": "Мэтт",
+     "bio": "Друг Мелло, геймер с сигаретой.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "watari",
+     "name": "Ватари",
+     "short": "Ватари",
+     "bio": "Помощник L и основатель приюта Вамми.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "soichiro",
+     "name": "Соитиро Ягами",
+     "short": "Соитиро",
+     "bio": "Отец Лайта, глава следственной группы.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "sayu",
+     "name": "Саю Ягами",
+     "short": "Саю",
+     "bio": "Младшая сестра Лайта.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "higuchi",
+     "name": "Кёсукэ Хигути",
+     "short": "Хигути",
+     "bio": "Менеджер корпорации «Ёцуба», третий Кира.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "matsuda",
+     "name": "Тота Мацуда",
+     "short": "Мацуда",
+     "bio": "Самый простодушный из следователей. В финале стреляет в Лайта.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "aizawa",
+     "name": "Сюити Аидзава",
+     "short": "Аидзава",
+     "bio": "Следователь с афро, первым в команде заподозрил Лайта всерьёз.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "mogi",
+     "name": "Канзо Моги",
+     "short": "Моги",
+     "bio": "Молчаливый следователь, побывал менеджером Мисы.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "ukita",
+     "name": "Хирокадзу Укита",
+     "short": "Укита",
+     "bio": "Следователь, погибший у телестудии Sakura TV.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "mikami",
+     "name": "Тэру Миками",
+     "short": "Миками",
+     "bio": "Прокурор и преемник Киры. «Удалить!»",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "takada",
+     "name": "Киёми Такада",
+     "short": "Такада",
+     "bio": "Телеведущая, бывшая девушка Лайта и голос Киры.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "naomi",
+     "name": "Наоми Мисора",
+     "short": "Наоми",
+     "bio": "Бывшая агентка ФБР, невеста Рэя Пенбера.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "raye",
+     "name": "Рэй Пенбер",
+     "short": "Рэй",
+     "bio": "Агент ФБР, следил за Лайтом. Погиб в метро.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "halle",
+     "name": "Холли Лиднер",
+     "short": "Холли",
+     "bio": "Агентка SPK, охраняла Такаду.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "gevanni",
+     "name": "Стивен Джеванни",
+     "short": "Джеванни",
+     "bio": "Агент SPK, за ночь переписал тетрадь Миками.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "rester",
+     "name": "Энтони Рестер",
+     "short": "Рестер",
+     "bio": "Командир SPK, правая рука Ниа.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    },
+    {
+     "id": "lind",
+     "name": "Линд Л. Тейлор",
+     "short": "Линд",
+     "bio": "Двойник L в прямом эфире, погиб от первого вызова Кире.",
+     "actor": "",
+     "credit": {
+      "author": "Noto Emoji, Google",
+      "license": "Apache 2.0",
+      "url": "https://github.com/googlefonts/noto-emoji"
+     }
+    }
+   ],
+   "symbols": true
   },
   "bb": {
    "id": "bb",
